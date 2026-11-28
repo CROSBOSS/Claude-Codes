@@ -71,11 +71,11 @@
       if (e.key === 'Tab') {
         // Trampa de foco: botón de menú + enlaces del panel
         var items = [navToggle].concat($$('a', nav));
+        // El botón va después del panel en el DOM: se calcula el siguiente a mano
         var i = items.indexOf(doc.activeElement);
-        if (i === -1 || (e.shiftKey && i === 0) || (!e.shiftKey && i === items.length - 1)) {
-          e.preventDefault();
-          items[e.shiftKey ? items.length - 1 : 0].focus();
-        }
+        var n = items.length;
+        e.preventDefault();
+        items[i === -1 ? 0 : (i + (e.shiftKey ? -1 : 1) + n) % n].focus();
       }
     });
     window.addEventListener('resize', function () {
@@ -247,9 +247,14 @@
     var fixed = fix();
     window.addEventListener('hashchange', fix);
     // Recoloca tras cargar fuentes e imágenes SVG (la altura de la página cambia)
-    if (fixed) window.addEventListener('load', function () {
+    function rescroll() {
       var t = doc.getElementById(location.hash.slice(1));
       if (t) t.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+    if (fixed) window.addEventListener('load', function () {
+      rescroll();
+      // Las fuentes web pueden cambiar la altura después de "load"
+      if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { setTimeout(rescroll, 120); });
     });
   })();
 
