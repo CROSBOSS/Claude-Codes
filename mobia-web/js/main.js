@@ -355,41 +355,6 @@
     });
   })();
 
-  /* 6. Galería de carteles + lightbox ------------------------------------ */
-  (function initLightbox() {
-    var posters = $$('.poster');
-    var dlg = $('#lightbox');
-    if (!posters.length || !dlg || typeof dlg.showModal !== 'function') return;
-    var img = $('#lightbox-img'), cap = $('#lightbox-caption');
-    var idx = 0, opener = null;
-    function show(i) {
-      idx = (i + posters.length) % posters.length;
-      var p = posters[idx];
-      img.src = p.getAttribute('data-full');
-      img.alt = $('img', p).alt;
-      cap.textContent = p.getAttribute('data-caption') + '  ·  ' + (idx + 1) + ' / ' + posters.length;
-    }
-    posters.forEach(function (p, i) {
-      p.addEventListener('click', function () { opener = p; show(i); dlg.showModal(); });
-    });
-    dlg.addEventListener('click', function (e) {
-      var act = e.target.closest('[data-lb]');
-      if (act) {
-        var a = act.getAttribute('data-lb');
-        if (a === 'close') dlg.close();
-        if (a === 'prev') show(idx - 1);
-        if (a === 'next') show(idx + 1);
-        return;
-      }
-      if (e.target === dlg || e.target.classList.contains('lightbox__inner')) dlg.close();
-    });
-    dlg.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') show(idx - 1);
-      if (e.key === 'ArrowRight') show(idx + 1);
-    });
-    dlg.addEventListener('close', function () { if (opener) opener.focus(); });
-  })();
-
   /* 7. Noria de noticias -------------------------------------------------- */
   (function initNews() {
     var box = $('#news');
@@ -681,6 +646,19 @@
       bar.hidden = false; cfg.hidden = false; cfgBtn.setAttribute('aria-expanded', 'true');
       analytics.focus();
     });
+  })();
+
+  /* 6. Ilustraciones SVG: pausa animaciones SMIL con movimiento reducido */
+  (function initScenes() {
+    var scenes = $$('svg.scene');
+    function apply() {
+      scenes.forEach(function (sv) {
+        if (!sv.pauseAnimations) return;
+        if (reduceMotion.matches) sv.pauseAnimations(); else sv.unpauseAnimations();
+      });
+    }
+    apply();
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', apply);
   })();
 
   /* 10. Enlaces legales pendientes (evitan saltar al inicio) -------------- */
