@@ -146,15 +146,112 @@
         en.target.classList.add('is-visible');
         $$('[data-count]', en.target).forEach(animateCount);
         if (en.target.hasAttribute('data-count')) animateCount(en.target);
+        $$('[data-countdown]', en.target).forEach(animateCountdown);
+        $$('[data-clock]', en.target).forEach(animateClock);
         obs.unobserve(en.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     reveals.forEach(function (el) { revObs.observe(el); });
-    var tl = $('.timeline');
-    if (tl) revObs.observe(tl);
   } else {
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
+
+  /* 3b. HECHO: contador de páginas 200 → 1 y reloj de bolsa 36:00 h ------- */
+  function tween(dur, fn) {
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      fn(1 - Math.pow(1 - p, 3));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function setPages(el, n, from) {
+    el.textContent = n;
+    var bar = el.parentNode.querySelector('.meter__pages span');
+    if (bar) bar.style.setProperty('--w', Math.max(0.5, n / from * 100).toFixed(2) + '%');
+  }
+  function setClock(el, mins, total) {
+    var h = Math.floor(mins / 60), m = Math.floor(mins % 60);
+    el.textContent = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+    var ring = el.parentNode.querySelector('.meter__ring-fill');
+    if (ring) ring.style.setProperty('--off', (100 - mins / total * 100).toFixed(2));
+  }
+  function animateCountdown(el) {
+    var from = +el.getAttribute('data-countdown'), to = +el.getAttribute('data-to');
+    if (reduceMotion.matches) { setPages(el, to, from); return; }
+    tween(2000, function (e) { setPages(el, Math.round(from - (from - to) * e), from); });
+  }
+  function animateClock(el) {
+    var total = +el.getAttribute('data-clock') * 60;
+    if (reduceMotion.matches) { setClock(el, total, total); return; }
+    tween(2200, function (e) { setClock(el, total * e, total); });
+  }
+  // Estado inicial (antes de entrar en viewport) solo si hay animación
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    $$('[data-countdown]').forEach(function (el) { setPages(el, +el.getAttribute('data-countdown'), +el.getAttribute('data-countdown')); });
+    $$('[data-clock]').forEach(function (el) { setClock(el, 0, 1); });
+  } else {
+    $$('[data-countdown]').forEach(function (el) { setPages(el, +el.getAttribute('data-to'), +el.getAttribute('data-countdown')); });
+  }
+
+  /* 3c. HECHO: letras H-E-C-H-O sticky que avanzan con el scroll ---------- */
+  (function initPhases() {
+    var letters = $$('.hecho-letters .hl');
+    var phases = $$('.phase');
+    if (!letters.length || !phases.length) return;
+    var progress = $('.phases__progress span');
+    var count = $('.phases__count'), name = $('.phases__name');
+    function activate(i) {
+      letters.forEach(function (l, k) {
+        l.classList.toggle('is-active', k === i);
+        l.classList.toggle('is-done', k < i);
+        if (k === i) l.setAttribute('aria-current', 'step'); else l.removeAttribute('aria-current');
+      });
+      phases.forEach(function (p, k) { p.classList.toggle('is-active', k === i); });
+      if (progress) progress.parentNode.style.setProperty('--p', ((i + 1) / phases.length * 100) + '%');
+      if (count) count.textContent = '0' + (i + 1) + ' / 0' + phases.length;
+      var h = $('.phase__name', phases[i]);
+      if (name && h) name.textContent = h.textContent;
+    }
+    activate(0);
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) activate(phases.indexOf(en.target)); });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      phases.forEach(function (p) { obs.observe(p); });
+    }
+    letters.forEach(function (l, i) {
+      l.addEventListener('click', function () {
+        var t = phases[i];
+        t.setAttribute('tabindex', '-1');
+        t.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+        t.focus({ preventScroll: true });
+        activate(i);
+      });
+    });
+  })();
+
+  /* 3d. Alias de anclas antiguas (enlaces ya compartidos) ------------------ */
+  (function initAliases() {
+    var ALIAS = { 'operaciones': 'consultoria', 'metodo': 'hecho', 'industrial-energy': 'proximamente' };
+    function fix() {
+      var h = decodeURIComponent(location.hash.slice(1));
+      if (!ALIAS[h]) return false;
+      var t = doc.getElementById(ALIAS[h]);
+      if (history.replaceState) history.replaceState(null, '', '#' + ALIAS[h]);
+      if (t) t.scrollIntoView({ behavior: 'instant', block: 'start' });
+      return true;
+    }
+    var fixed = fix();
+    window.addEventListener('hashchange', fix);
+    // Recoloca tras cargar fuentes e imágenes SVG (la altura de la página cambia)
+    if (fixed) window.addEventListener('load', function () {
+      var t = doc.getElementById(location.hash.slice(1));
+      if (t) t.scrollIntoView({ behavior: 'instant', block: 'start' });
+    });
+  })();
 
   /* 4. Mapa interactivo de cadena de valor (DEMO) ------------------------- */
   var VC_ICONS = {
@@ -328,44 +425,7 @@
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(drawLinks);
   })();
 
-  /* 5. Pestañas Industrial / Energy -------------------------------------- */
-  (function initTabs() {
-    var tabs = $$('.tabs [role="tab"]');
-    var section = $('#industrial-energy');
-    if (!tabs.length) return;
-    function activate(tab, focus) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        var p = doc.getElementById(t.getAttribute('aria-controls'));
-        if (p) p.hidden = !on;
-      });
-      if (section) section.setAttribute('data-accent', tab.getAttribute('data-accent'));
-      if (rail) rail.style.setProperty('--rail', getComputedStyle(section).getPropertyValue('--accent').trim());
-      if (focus) tab.focus();
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { activate(t); });
-      t.addEventListener('keydown', function (e) {
-        var n = null;
-        if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
-        if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
-        if (e.key === 'Home') n = 0;
-        if (e.key === 'End') n = tabs.length - 1;
-        if (n !== null) { e.preventDefault(); activate(tabs[n], true); }
-      });
-    });
-    // Enlaces del footer que abren una pestaña concreta
-    $$('[data-tab]').forEach(function (a) {
-      a.addEventListener('click', function () {
-        var t = $('#tab-' + a.getAttribute('data-tab'));
-        if (t) activate(t);
-      });
-    });
-  })();
-
-  /* 7. Noria de noticias -------------------------------------------------- */
+  /* 5. Noria de noticias -------------------------------------------------- */
   (function initNews() {
     var box = $('#news');
     if (!box) return;
@@ -544,29 +604,29 @@
     requestAnimationFrame(loop);
   })();
 
-  /* 8. Formulario de contacto (validación + mailto) ----------------------- */
+  /* 6. Formulario de contacto (validación + mailto) ----------------------- */
   (function initForm() {
     var form = $('#contact-form');
     if (!form) return;
     var motivo = $('#f-motivo');
+    var reto = $('#f-reto');
     var MAIL = 'hola@mobia.es';
     var MSG = {
       req: 'Este campo es obligatorio.',
       email: 'Introduce un email válido.',
       priv: 'Necesitamos tu consentimiento para responderte.',
-      reto: 'Cuéntanos un poco más para preparar la respuesta.'
+      reto: 'Cuéntanos un poco más. Con dos frases nos basta para preparar la Hora cero.'
     };
-
-    // Preselección del motivo desde cualquier CTA con data-motivo
-    doc.addEventListener('click', function (e) {
-      var a = e.target.closest('[data-motivo]');
-      if (!a || !motivo) return;
-      var val = a.getAttribute('data-motivo');
-      Array.prototype.some.call(motivo.options, function (o) {
-        if (o.text === val) { motivo.value = o.value || o.text; return true; }
-        return false;
-      });
-    });
+    // Placeholder del reto según el motivo
+    var PH_DEFAULT = 'Qué está pasando, desde cuándo y qué indicador te preocupa.';
+    var PH = {
+      ecosystem: 'Qué producto o capacidad buscas, en qué geografía y qué sistema usáis (CRM/ERP).',
+      api: 'Qué producto o capacidad buscas, en qué geografía y qué sistema usáis (CRM/ERP).',
+      proveedor: 'En qué eslabones compites y qué capacidades tienes comprobadas.',
+      'espera-industrial': 'Opcional: qué proceso o activo te gustaría automatizar.',
+      'espera-energy': 'Opcional: qué proceso o activo te gustaría automatizar.'
+    };
+    function isWaitlist() { return /^espera-/.test(motivo.value); }
 
     function setError(field, msg) {
       var wrap = field.closest('.field');
@@ -581,34 +641,62 @@
       if (field.id === 'f-privacidad') msg = v ? '' : MSG.priv;
       else if (field.required && !v) msg = MSG.req;
       else if (field.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = MSG.email;
-      else if (field.id === 'f-reto' && v.length < 20) msg = MSG.reto;
+      else if (field.id === 'f-reto' && field.required && v.length < 20) msg = MSG.reto;
       setError(field, msg);
       return !msg;
     }
-    var required = $$('[required]', form);
-    required.forEach(function (f) {
-      f.addEventListener('blur', function () { if (f.value || f.closest('.field').classList.contains('is-invalid')) validate(f); });
-      f.addEventListener('change', function () { if (f.closest('.field').classList.contains('is-invalid')) validate(f); });
-      f.addEventListener('input', function () { if (f.closest('.field').classList.contains('is-invalid')) validate(f); });
+
+    // Lista de espera: el reto pasa a opcional y cambia el placeholder
+    function updateMotivo() {
+      var wait = isWaitlist();
+      reto.required = !wait;
+      $('#reto-req').hidden = wait;
+      $('#reto-opt').hidden = !wait;
+      reto.placeholder = PH[motivo.value] || PH_DEFAULT;
+      if (wait) setError(reto, '');
+    }
+    motivo.addEventListener('change', updateMotivo);
+
+    // Preselección del motivo desde cualquier CTA con data-motivo (p. ej. "Avísame")
+    doc.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-motivo]');
+      if (!a) return;
+      var val = a.getAttribute('data-motivo');
+      var ok = Array.prototype.some.call(motivo.options, function (o) { return o.value === val; });
+      if (!ok) return;
+      motivo.value = val;
+      setError(motivo, '');
+      updateMotivo();
+    });
+
+    var fields = $$('#f-nombre, #f-empresa, #f-email, #f-motivo, #f-reto, #f-privacidad', form);
+    fields.forEach(function (f) {
+      var invalid = function () { return f.closest('.field').classList.contains('is-invalid'); };
+      f.addEventListener('blur', function () { if (f.value || invalid()) validate(f); });
+      f.addEventListener('change', function () { if (invalid()) validate(f); });
+      f.addEventListener('input', function () { if (invalid()) validate(f); });
     });
 
     var statusEl = $('#form-status'), submit = $('#f-submit');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var firstBad = null;
-      required.forEach(function (f) { if (!validate(f) && !firstBad) firstBad = f; });
+      fields.forEach(function (f) { if (!validate(f) && !firstBad) firstBad = f; });
       statusEl.className = 'form-status'; statusEl.textContent = '';
       if (firstBad) { firstBad.focus(); return; }
 
       var fd = new FormData(form);
       var g = function (k) { return (fd.get(k) || '').toString().trim(); };
+      var motivoTxt = motivo.options[motivo.selectedIndex].text;
+      var wait = isWaitlist();
+      var line = motivo.value === 'espera-industrial' ? 'Industrial' : 'Energy';
       var body = [
         'Nombre: ' + g('nombre'), 'Empresa: ' + g('empresa'), 'Cargo: ' + (g('cargo') || '-'),
-        'Email: ' + g('email'), 'Teléfono: ' + (g('telefono') || '-'), 'Motivo: ' + g('motivo'),
-        'Sector: ' + (g('sector') || '-'), '', 'Reto:', g('reto'), '',
+        'Email: ' + g('email'), 'Teléfono: ' + (g('telefono') || '-'), 'Motivo: ' + motivoTxt,
+        'Sector: ' + (g('sector') || '-'), '', 'Reto:', g('reto') || '-', '',
         'Acepta privacidad: sí', 'Quiere novedades: ' + (fd.get('novedades') ? 'sí' : 'no')
       ].join('\n');
-      var href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('[Web] ' + g('motivo') + ' · ' + g('empresa')) + '&body=' + encodeURIComponent(body);
+      var href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('[Web] ' + motivoTxt + ' · ' + g('empresa')) + '&body=' + encodeURIComponent(body);
 
       var label = submit.innerHTML;
       submit.disabled = true;
@@ -617,8 +705,11 @@
         try {
           window.location.href = href;
           statusEl.className = 'form-status is-ok';
-          statusEl.textContent = 'Gracias. Hemos recibido tu mensaje y te escribiremos pronto a ' + g('email') + '.';
+          statusEl.textContent = wait
+            ? 'Hecho. Estás en la lista. Te avisaremos en cuanto abramos MÖBIA ' + line + '.'
+            : 'Hecho. Hemos recibido tu mensaje y te escribiremos pronto a ' + g('email') + '.';
           form.reset();
+          updateMotivo();
         } catch (err) {
           statusEl.className = 'form-status is-error';
           statusEl.textContent = 'No hemos podido enviar el mensaje. Inténtalo de nuevo o escríbenos a ' + MAIL + '.';
@@ -629,7 +720,7 @@
     });
   })();
 
-  /* 9. Banner de cookies -------------------------------------------------- */
+  /* 7. Banner de cookies -------------------------------------------------- */
   (function initCookies() {
     var bar = $('#cookie');
     if (!bar) return;
@@ -658,20 +749,7 @@
     });
   })();
 
-  /* 6. Ilustraciones SVG: pausa animaciones SMIL con movimiento reducido */
-  (function initScenes() {
-    var scenes = $$('svg.scene');
-    function apply() {
-      scenes.forEach(function (sv) {
-        if (!sv.pauseAnimations) return;
-        if (reduceMotion.matches) sv.pauseAnimations(); else sv.unpauseAnimations();
-      });
-    }
-    apply();
-    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', apply);
-  })();
-
-  /* 10. Enlaces legales pendientes (evitan saltar al inicio) -------------- */
+  /* 8. Enlaces legales pendientes (evitan saltar al inicio) -------------- */
   $$('.js-legal').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); });
     a.setAttribute('title', 'Documento pendiente de publicación');
