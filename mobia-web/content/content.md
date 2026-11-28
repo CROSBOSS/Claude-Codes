@@ -1,111 +1,159 @@
-# MÖBIA · Contenido web (one-page)
+# MÖBIA · Contenido web (one-page) · v2
 
 > Documento fuente para el desarrollador frontend. Todo el texto está listo para volcar.
-> Convenciones: `[CTA]` = botón, `[IMG]` = imagen sugerida + alt, `{color}` = línea de marca del bloque.
+> Convenciones: `[CTA]` = botón, `[IMG]` = imagen sugerida + alt, `{color}` = línea de marca del bloque, `~~texto~~` = tachado visible (efecto de marca, ver 5.1).
 > Precios sin IVA. Los datos marcados **DEMO** son ilustrativos y deben mostrarse con su etiqueta.
 
-## Índice de secciones (orden final)
+---
+
+## CHANGELOG v2 (respecto a v1)
+
+**Enfoque nuevo:** la web vende DOS líneas, Consultoría de operaciones (con el método propio **HECHO**) y **MÖBIA Ecosystem**. MÖBIA Industrial y MÖBIA Energy pasan a "Próximamente".
+
+| Sección | Estado | Qué cambia |
+|---------|--------|------------|
+| 0. SEO y menú | **CAMBIA** | Meta title/description centrados en consultoría + Ecosystem. Menú principal sin "Industrial & Energy"; pasa a enlace secundario "Próximamente" (texto pequeño, a la derecha del menú o en el footer). Nuevo ítem "Método HECHO". |
+| 1. Hero | **CAMBIA** | Dos puertas de entrada (Consultoría azul / Ecosystem violeta). Se eliminan el chip "Industrial & Energy" y la imagen industria-energía como protagonista. Nueva línea provocadora "Hecho, no dicho." |
+| 2. Ticker | **CAMBIA** | Fuera los mensajes de robótica. "Make industry move · Move energy forward" se sustituye por "Próximamente: MÖBIA Industrial y MÖBIA Energy". Se añaden frases del método HECHO. |
+| 3. Qué es MÖBIA | **CAMBIA** | De 3 tarjetas a 2 (Consultoría + Ecosystem). La franja de conexión explica cómo se alimentan entre sí. |
+| 4. Consultoría de operaciones | **CAMBIA** | Mantiene los frentes Industria/Energía. Se elimina el método de 3 pasos (lo sustituye la sección 5). Los precios se mueven a la sección 6. |
+| 5. Método HECHO | **NUEVA** | Método propio: manifiesto con tachados, frases provocadoras, 5 fases, reglas "Lo que NO hacemos", comparativa, entregables y contador. Absorbe el antiguo "Cómo trabajamos + valores" (antigua sección 7). |
+| 6. Cómo se contrata la consultoría | **NUEVA (reorganizada)** | Tres formatos: Intervención HECHO por hitos, Trimestre de prueba 5.400 €, Acompañamiento anual 21.600 €. Antes era 4.3. |
+| 7. MÖBIA Ecosystem | **CAMBIA (copy)** | Mismo peso y estructura (mapa, precios, API, proveedores). Copy reescrito al nuevo tono, con su propio mini-manifiesto tachado. JSON del mapa intacto. |
+| 8. En el horizonte · Próximamente | **NUEVA (sustituye a la antigua 6)** | La antigua sección grande "Industrial & Energy" (pestañas, 4 tarjetas de sector, tabla de submarcas, galería) se ELIMINA. Queda un bloque compacto con badge "Próximamente" y lista de espera. |
+| 9. Pulso del sector | **CAMBIA (menor)** | Se elimina la tarjeta editorial "Inspección robotizada". Se añade "Hecho, no dicho". Datos públicos sin cambios. |
+| 10. FAQ | **CAMBIA** | 8 preguntas. Nuevas: método HECHO, "¿y si no hay indicador?", "¿qué pasa al terminar?". La pregunta de marcas de robots pasa a "¿Hacéis robótica?" (Próximamente). |
+| 11. Contacto | **CAMBIA** | Nuevos motivos: "Intervención HECHO", "Lista de espera MÖBIA Industrial", "Lista de espera MÖBIA Energy". Se elimina "Robótica / Industrial & Energy". Microcopy específico para lista de espera. |
+| 12. Footer | **CAMBIA** | Columna "Producto" (Integrate, Flow, Care, RaaS, Motion) eliminada. Industrial y Energy aparecen como "Próximamente". |
+| Antigua 7 "Cómo trabajamos + valores" | **ELIMINADA** | Su contenido vive dentro de la sección 5 (Método HECHO), con equivalencia diagnóstico → desarrollo → implantación → acompañamiento. |
+| Anexos | **CAMBIAN** | Alt actualizados (imágenes de robótica pasan a opcionales), inventario de botones nuevo, notas al equipo ampliadas. |
+
+**Componentes nuevos para el frontend:** (a) texto tachado animado (el tachado se dibuja al entrar en viewport y aparece la alternativa); (b) contador "200 → 1" de páginas; (c) reloj de bolsa trimestral "36:00 h"; (d) tabla comparativa con dos columnas; (e) badge "Próximamente" + formulario corto de lista de espera. Todo con `prefers-reduced-motion` (sin animación: se muestra el estado final).
+
+---
+
+## Índice de secciones (orden final v2)
 
 | # | ID ancla | Sección | Línea / color |
 |---|----------|---------|---------------|
 | 0 | `#top` | Cabecera + menú | Neutro (logo blanco) |
-| 1 | `#inicio` | Hero | Operaciones · azul `#29B6F6` |
-| 2 | — | Ticker de titulares | Neutro |
-| 3 | `#mobia` | Qué es MÖBIA (propuesta + 3 líneas) | Multicolor (azul / violeta / naranja-lima) |
-| 4 | `#operaciones` | Intervenciones operativas + acompañamiento anual | Azul `#29B6F6` + naranja `#FF7A1A` (capacidad) |
-| 5 | `#ecosystem` | MÖBIA Ecosystem (mapa interactivo, precios, fichas proveedor) | Violeta `#9B7BFF` |
-| 6 | `#industrial-energy` | MÖBIA Industrial & Energy | Naranja `#FF7A1A` / Lima `#A4D42A` |
-| 7 | `#metodo` | Cómo trabajamos + valores | Azul `#29B6F6` |
-| 8 | `#pulso` | Pulso del sector (noria de noticias/datos) | Neutro con acentos por línea |
-| 9 | `#faq` | Preguntas frecuentes | Neutro |
-| 10 | `#contacto` | Contacto | Azul `#29B6F6` |
-| 11 | — | Footer | Neutro |
+| 1 | `#inicio` | Hero (dos puertas) | Azul `#29B6F6` + violeta `#9B7BFF` |
+| 2 | — | Ticker | Neutro |
+| 3 | `#mobia` | Qué es MÖBIA (2 líneas) | Azul + violeta |
+| 4 | `#consultoria` | Consultoría de operaciones | Azul `#29B6F6` · acento naranja `#FF7A1A` (capacidad) |
+| 5 | `#hecho` | Método HECHO | Azul `#29B6F6` · tachados en naranja `#FF7A1A` |
+| 6 | `#planes` | Cómo se contrata la consultoría | Azul + naranja (capacidad) |
+| 7 | `#ecosystem` | MÖBIA Ecosystem | Violeta `#9B7BFF` |
+| 8 | `#proximamente` | En el horizonte · Próximamente | Neutro atenuado · acentos naranja / lima `#A4D42A` |
+| 9 | `#pulso` | Pulso del sector | Neutro con acentos por línea |
+| 10 | `#faq` | Preguntas frecuentes | Neutro |
+| 11 | `#contacto` | Contacto | Azul `#29B6F6` |
+| 12 | — | Footer | Neutro |
+
+> Nota de anclas: `#operaciones` pasa a `#consultoria` y `#metodo` a `#hecho`. Mantener `#operaciones`, `#metodo` e `#industrial-energy` como alias (elemento vacío con ese id o redirección por JS) para no romper enlaces ya compartidos. `#industrial-energy` debe apuntar a `#proximamente`.
 
 ---
 
 ## 0. SEO, cabecera y menú
 
-**Meta title (≤60):** MÖBIA · Partner de operaciones para industria y energía
+**Meta title (≤60):** MÖBIA · Consultoría de operaciones y mapas de cadena de valor
 
-**Meta description (≤155):** Medimos qué limita tu operación, implantamos la mejora con tu equipo y verificamos el resultado. Consultoría, mapas de cadena de valor y robótica. Valencia.
+**Meta description (≤155):** Método HECHO: medimos en planta, implantamos con tu equipo y verificamos el efecto. Y MÖBIA Ecosystem, el mapa de tu cadena de valor. Valencia.
 
-**Open Graph title:** MÖBIA · Operaciones en movimiento
-**Open Graph description:** Intervenciones operativas, MÖBIA Ecosystem y robótica para industria y energía.
-**OG image sugerida:** `photo-industria-energia.jpg`
+**Open Graph title:** MÖBIA · Hecho, no dicho.
+**Open Graph description:** Consultoría de operaciones que se mide en planta, no en páginas. Y el mapa de tu cadena de valor, eslabón a eslabón.
+**OG image sugerida:** `photo-planta.jpg`
 
 **Logo:** MÖBIA (texto alternativo: "MÖBIA, inicio")
 
 **Menú principal:**
-- Qué es MÖBIA → `#mobia`
-- Operaciones → `#operaciones`
+- Consultoría → `#consultoria`
+- Método HECHO → `#hecho`
+- Precios → `#planes`
 - Ecosystem → `#ecosystem`
-- Industrial & Energy → `#industrial-energy`
-- Método → `#metodo`
 - FAQ → `#faq`
 - `[CTA]` Hablemos → `#contacto`
 
-**Menú móvil:** mismo orden. Botón: "Menú" / "Cerrar".
+**Enlace secundario (texto pequeño, sin botón, tras el menú o encima en barra fina):** Próximamente: Industrial & Energy → `#proximamente`
+Badge junto al texto: "Pronto"
+
+**Menú móvil:** mismo orden; el enlace secundario va al final, separado por una línea. Botón: "Menú" / "Cerrar".
 **Enlace de salto (accesibilidad):** "Saltar al contenido"
 
 ---
 
-## 1. Hero `#inicio` {azul #29B6F6}
+## 1. Hero `#inicio` {azul #29B6F6 + violeta #9B7BFF}
 
 **Eyebrow:** Partner de operaciones · Industria y energía
 
 **Titular (H1):** Operaciones en movimiento.
 (Maquetar "en movimiento." en azul, como en el cartel.)
 
-**Subtítulo:** Medimos qué limita tu operación, implantamos la mejora con tu equipo y verificamos el resultado. En planta y en campo.
+**Subtítulo:** Bajamos a planta, medimos qué limita tu operación y lo cambiamos con tu equipo. Y te damos el mapa para encontrar la capacidad que te falta.
 
-**Tres chips bajo el subtítulo:**
-- Intervenciones operativas
-- MÖBIA Ecosystem
-- Industrial & Energy
+**Línea provocadora (pequeña, mayúsculas espaciadas, sobre los CTAs):** Hecho, no dicho.
 
-**CTAs:**
-- `[CTA primario]` Empieza con un diagnóstico de capacidad → `#contacto` (preselecciona motivo "Diagnóstico de capacidad")
-- `[CTA secundario]` Explora el mapa de cadena de valor → `#ecosystem`
+**Dos puertas (2 tarjetas grandes lado a lado, ocupan el ancho del hero):**
 
-**Línea de confianza (texto pequeño bajo CTAs):** Desde Valencia. Industria en la Comunitat Valenciana · Energía en toda España.
+**Puerta 1 · Consultoría de operaciones** {azul}
+- **Etiqueta:** Método HECHO
+- **Titular:** Más capacidad. Mejor flujo.
+- **Texto:** Sin informes de 200 páginas. Un problema, un responsable, un indicador y un cambio probado en planta.
+- **Dato:** Trimestre de prueba: 5.400 €
+- `[CTA primario]` Prueba un trimestre → `#planes` (y desde allí a contacto con motivo "Trimestre de prueba")
+- `[enlace]` Ver el método → `#hecho`
 
-**[IMG]** `photo-industria-energia.jpg`
-Alt: "Planta industrial y parque de baterías con paneles solares, separados por una línea azul."
+**Puerta 2 · MÖBIA Ecosystem** {violeta}
+- **Etiqueta:** Inteligencia de cadenas de valor
+- **Titular:** El mapa de tu cadena de valor.
+- **Texto:** Busca proveedores por lo que saben hacer, no por su nombre. Eslabón a eslabón, con fuente y fecha.
+- **Dato:** Desde 69 €/mes
+- `[CTA]` Explora el mapa demo → `#mapa`
+- `[enlace]` Ver precios → `#ecosystem-precios`
 
----
+**Línea de confianza (texto pequeño bajo las puertas):** Desde Valencia. Industria en la Comunitat Valenciana · Energía en toda España.
 
-## 2. Ticker de titulares {neutro}
-
-Cinta horizontal en bucle. Mensajes propios de marca (no noticias de terceros), separados por "·".
-
-1. Más capacidad. Mejor flujo.
-2. Nuevo: mapa demo de cuadro eléctrico industrial en MÖBIA Ecosystem
-3. Prueba un trimestre de acompañamiento operativo por 5.400 €
-4. Make industry move · Move energy forward
-5. API para CRM y ERP: conecta el mapa con tu proceso de compra
-6. Proveedores: ficha Platino con 3 meses gratis
-7. Convertimos el caos industrial en flujo
-
-Accesibilidad: `aria-label="Mensajes destacados"`, pausa al pasar el ratón y con `prefers-reduced-motion`.
+**[IMG] fondo (atenuada):** `photo-planta.jpg`
+Alt: "Nave industrial con una línea naranja que marca el flujo de materiales y una diana sobre la máquina cuello de botella."
+> `photo-industria-energia.jpg` deja de ser imagen de hero. Puede reutilizarse en `#consultoria`.
 
 ---
 
-## 3. Qué es MÖBIA `#mobia` {multicolor}
+## 2. Ticker {neutro}
+
+Cinta horizontal en bucle. Mensajes propios de marca, separados por "·".
+
+1. Hecho, no dicho.
+2. Más capacidad. Mejor flujo.
+3. ~~Informe de 200 páginas~~ Un cambio probado en planta. *(tachado visible)*
+4. Prueba un trimestre de acompañamiento por 5.400 €
+5. El mapa de tu cadena de valor
+6. Nuevo: mapa demo de cuadro eléctrico industrial en MÖBIA Ecosystem
+7. Si no hay indicador medible, no empezamos.
+8. API para CRM y ERP: conecta el mapa con tu proceso de compra
+9. Proveedores: ficha Platino con 3 meses gratis
+10. Próximamente: MÖBIA Industrial y MÖBIA Energy *(color atenuado, badge "Pronto")*
+
+Accesibilidad: `aria-label="Mensajes destacados"`, pausa al pasar el ratón y con `prefers-reduced-motion`. El tachado debe leerse en lectores de pantalla como "Antes: informe de 200 páginas. Ahora: un cambio probado en planta" (usar `<del>`/`<ins>` o texto oculto).
+
+---
+
+## 3. Qué es MÖBIA `#mobia` {azul + violeta}
 
 **Eyebrow:** Qué es MÖBIA
 
-**Titular (H2):** Resolvemos problemas de operación. Y los convertimos en producto.
+**Titular (H2):** Dos herramientas. Un objetivo: que tu operación se mueva.
 
-**Subtítulo:** MÖBIA es el partner de operaciones para industria y energía. Trabajamos con tu equipo donde ocurre el trabajo, hacemos accesible el conocimiento de las cadenas de valor y desplegamos robótica que se puede repetir en varias instalaciones.
+**Subtítulo:** Arreglamos lo que frena tu planta o tu activo. Y hacemos visible quién puede fabricar cada pieza de tu cadena de valor.
 
-**Tres tarjetas (líneas de negocio):**
+**Dos tarjetas:**
 
-### Tarjeta 1 · Intervenciones operativas {azul #29B6F6}
-- **Etiqueta:** Consultoría de operaciones
+### Tarjeta 1 · Consultoría de operaciones {azul #29B6F6}
+- **Etiqueta:** Método HECHO
 - **Titular:** Operaciones en movimiento.
-- **Texto:** Localizamos el cuello de botella, acordamos el cambio, lo implantamos con tu equipo y medimos el efecto. Industria y energía.
-- **Pie:** Proyecto por hitos o acompañamiento anual.
-- `[CTA]` Ver intervenciones → `#operaciones`
+- **Texto:** Localizamos el cuello de botella, probamos el cambio con tu equipo y medimos el efecto. Por hitos o con acompañamiento anual.
+- **Pie:** Industria y energía.
+- `[CTA]` Ver consultoría → `#consultoria`
 
 ### Tarjeta 2 · MÖBIA Ecosystem {violeta #9B7BFF}
 - **Etiqueta:** Inteligencia de cadenas de valor
@@ -114,27 +162,17 @@ Accesibilidad: `aria-label="Mensajes destacados"`, pausa al pasar el ratón y co
 - **Pie:** Suscripción desde 69 €/mes.
 - `[CTA]` Ver Ecosystem → `#ecosystem`
 
-### Tarjeta 3 · Industrial & Energy {naranja #FF7A1A / lima #A4D42A}
-- **Etiqueta:** Robótica y operaciones autónomas
-- **Titular:** Make industry move. Move energy forward.
-- **Texto:** Diseñamos, integramos y operamos robótica multimarca: intralogística autónoma en planta, inspección y logística en activos energéticos.
-- **Pie:** Llave en mano, licencia, soporte o RaaS.
-- `[CTA]` Ver Industrial & Energy → `#industrial-energy`
-
-**Franja de conexión (texto bajo tarjetas):** Las tres líneas se alimentan entre sí: una intervención revela qué capacidad falta; Ecosystem ayuda a encontrarla; cuando una necesidad se repite, la convertimos en una solución robótica.
-
-**[IMG] opcional fondo:** `photo-planta.jpg`
-Alt: "Nave industrial con una línea naranja que marca el flujo de materiales y una diana sobre la máquina cuello de botella."
+**Franja de conexión (bajo las tarjetas, con flecha azul → violeta):** Una intervención revela qué capacidad falta. Ecosystem te dice quién la tiene. Y cada búsqueda real nos enseña qué cadena mapear después.
 
 ---
 
-## 4. Intervenciones operativas `#operaciones` {azul #29B6F6 · acento naranja #FF7A1A en capacidad}
+## 4. Consultoría de operaciones `#consultoria` {azul #29B6F6 · acento naranja #FF7A1A}
 
 **Eyebrow:** Consultoría de operaciones
 
 **Titular (H2):** Más capacidad. Mejor flujo.
 
-**Subtítulo:** Identificamos qué limita tu operación, ponemos en marcha la mejora y medimos el resultado. Con un punto de partida, un responsable y un indicador verificable.
+**Subtítulo:** El cuello de botella no está en la sala de reuniones. Está en planta, en el parque, en la obra. Ahí empezamos.
 
 ### 4.1 Dos frentes (2 columnas)
 
@@ -158,55 +196,194 @@ Alt: "Nave industrial con una línea naranja que marca el flujo de materiales y 
   - Logística de obra y de campo
 - **[IMG]** `photo-bess.jpg` — Alt: "Contenedores de almacenamiento de baterías en un parque energético al atardecer."
 
-### 4.2 Método de intervención (3 pasos, estilo cartel "capacidad")
+### 4.2 Banda "¿Te suena?" (3 frases cortas, estilo cartel)
 
-1. **Diagnóstico** — Medimos el cuello de botella y el potencial de mejora.
-2. **Desarrollo** — Diseñamos y probamos la solución en tu proceso.
-3. **Implantación** — Ponemos la mejora en marcha y medimos el resultado.
+- La entrega es en seis semanas y la línea no da.
+- Tienes un informe de mejora. Nadie lo ha implantado.
+- La puesta en marcha se ha movido tres veces.
 
-**Nota bajo método:** Trabajamos con quien lleva la operación. Antes de cerrar, mostramos punto de partida, resultado y fuente de la evidencia.
+**Remate:** Para esto existe HECHO. → `#hecho`
 
-### 4.3 Cómo se contrata (2 tarjetas de precio)
+---
 
-**Tarjeta A · Intervención por proyecto**
+## 5. Método HECHO `#hecho` {azul #29B6F6 · tachados naranja #FF7A1A}
+
+**Eyebrow:** Nuestro método
+
+**Titular (H2):** HECHO. No dicho.
+(Maquetar "HECHO." en azul enorme; "No dicho." en blanco con menos peso.)
+
+**Subtítulo:** La consultoría tradicional entrega documentos. Nosotros entregamos cambios funcionando en tu operación, medidos y en manos de tu equipo.
+
+**Claim de apoyo:** Consultoría que se mide en planta, no en páginas.
+
+### 5.1 Manifiesto tachado (componente principal)
+
+Lista vertical. Cada línea: texto tachado en gris/naranja → flecha → alternativa en blanco/azul. Animación: el tachado se dibuja de izquierda a derecha al entrar en viewport y después aparece la alternativa.
+
+| Tachado | Lo que hacemos |
+|---------|----------------|
+| ~~Informe de 200 páginas~~ | Un cambio probado en planta. |
+| ~~PowerPoint de 80 diapositivas~~ | Una hoja: problema, responsable, indicador. |
+| ~~Recomendaciones~~ | Implantación con tu equipo. |
+| ~~Horas facturadas sin rumbo~~ | Hitos con entregable y criterio de cierre. |
+| ~~Reuniones en la sala de juntas~~ | Jornadas en planta, donde ocurre el trabajo. |
+| ~~"Debería mejorar"~~ | Punto de partida medido y efecto verificado. |
+| ~~Depender del consultor~~ | Un equipo preparado para seguir sin nosotros. |
+
+### 5.2 Frases provocadoras (carrusel lento o grid de 6 tarjetas negras con tipografía grande)
+
+- "Recomendar es fácil. Implantar es el trabajo."
+- "Ningún PowerPoint ha desatascado una línea."
+- "Si no se puede medir, no lo vendemos."
+- "El cuello de botella rara vez está donde se espera."
+- "Nuestro mejor entregable es que no nos necesites."
+- "Hecho, no dicho."
+
+### 5.3 Las cinco fases de HECHO (línea temporal horizontal; cada letra grande en azul)
+
+**Microcopy sobre la línea:** Cinco letras. Cinco fases. Cada una termina con algo que puedes tocar.
+
+**H · Hora cero** — *Diagnóstico*
+Bajamos a planta o a campo. Observamos la operación, contrastamos datos y medimos el punto de partida con honestidad, aunque no guste. Acordamos un problema, un responsable de tu equipo y un indicador.
+**Entregable:** Hoja Cero.
+
+**E · Ensayo** — *Desarrollo*
+Diseñamos el cambio con quienes lo van a usar y lo probamos en tu proceso, a escala real y acotada. Si no funciona, lo sabemos pronto y ajustamos.
+**Entregable:** Ficha de cambio.
+
+**C · Contraste** — *Implantación y verificación*
+Ponemos la mejora en marcha con tu equipo y comparamos con la Hora cero. Mostramos el punto de partida, el resultado y la fuente de la evidencia.
+**Entregable:** Acta de contraste.
+
+**H · Hábito** — *Relevo al equipo*
+Convertimos el cambio en la forma normal de trabajar: estándar, responsable y rutina de seguimiento. Tu equipo lo sostiene; nosotros nos apartamos.
+**Entregable:** Plan de relevo.
+
+**O · Órbita** — *Acompañamiento*
+Si la operación necesita continuidad, seguimos en órbita: una jornada en planta al mes, revisión mensual de indicadores y atención a los nuevos cuellos de botella.
+**Entregable:** Tablero mensual de indicadores y acciones.
+
+**Nota de equivalencia (texto pequeño bajo la línea, para el bloque "Cómo trabajamos"):** Diagnóstico → Desarrollo → Implantación → Acompañamiento. El método de siempre, pero con un cambio funcionando en cada paso, no un documento.
+
+**Nota de hitos:** En una intervención por proyecto, H-E-C-H son los hitos. Cada hito se cierra con su entregable y se factura por hitos. Órbita es el acompañamiento anual (ver `#planes`).
+
+### 5.4 Lo que NO hacemos (reglas · lista con icono de prohibición o "✕" en naranja)
+
+**Titular (H3):** Nuestras reglas. Por escrito.
+
+1. **Si no hay indicador medible, no empezamos.**
+2. **Si no hay un responsable de tu lado, no empezamos.** El cambio tiene que tener dueño en tu equipo.
+3. **No recomendamos nada que no hayamos probado en tu proceso.**
+4. **No cerramos un hito sin evidencia.** Punto de partida, resultado y fuente, sobre la mesa.
+5. **No maquillamos la Hora cero.** Si el dato de partida es malo, lo decimos.
+6. **No escribimos informes que nadie va a leer.** Si cabe en una hoja, ocupa una hoja.
+7. **No sumamos jornadas a escondidas.** Cualquier jornada extra requiere tu aprobación.
+8. **No nos quedamos para siempre.** Medimos nuestro trabajo por lo bien que tu equipo sigue sin nosotros.
+
+### 5.5 Comparativa (tabla de dos columnas; columna izquierda gris tachable, derecha azul)
+
+**Titular (H3):** Consultoría tradicional vs. HECHO.
+
+| | Consultoría tradicional | Método HECHO |
+|---|---|---|
+| Dónde empieza | En una sala, con entrevistas | En planta o en campo, observando la operación |
+| Qué mide primero | Lo que se puede contar en una presentación | El punto de partida real, con su fuente |
+| Qué entrega | Un informe con recomendaciones | Un cambio probado y funcionando |
+| Quién implanta | "El cliente, cuando pueda" | Tu equipo y nosotros, juntos |
+| Cómo se cobra | Horas o fases genéricas | Hitos con entregable, o bolsa trimestral con consumo visible |
+| Cómo se cierra | Con una presentación final | Con un acta de contraste: antes, después y evidencia |
+| Qué queda | Un documento en una carpeta | Un equipo que sostiene la mejora |
+
+**Pie de tabla (pequeño):** Comparativa ilustrativa de enfoques, no de empresas concretas.
+
+### 5.6 Entregables (5 tarjetas tipo "documento físico", ligeramente giradas, con nombre propio)
+
+- **Hoja Cero** — Una página: problema, responsable, indicador, punto de partida y fuente del dato. Se firma antes de empezar.
+- **Ficha de cambio** — Qué se cambia, quién lo hace, cómo se hace y cómo se sabe que funciona.
+- **Acta de contraste** — Antes y después del indicador, con la fuente de la evidencia. Sin adjetivos.
+- **Plan de relevo** — Estándar, responsable y rutina para que tu equipo sostenga la mejora.
+- **Tablero mensual** — Indicadores, acciones abiertas y horas consumidas de la bolsa. En Órbita, cada mes.
+
+### 5.7 Contador (componente animado, 3 cifras en fila)
+
+1. **Contador de páginas:** número que baja de **200** a **1** al entrar en viewport. Etiqueta: "páginas de informe. La que cuenta es la Hoja Cero."
+2. **Reloj de bolsa:** "**36:00 h**" con estética de temporizador. Etiqueta: "por trimestre en Órbita. Ves el consumo en cada revisión mensual."
+3. **Trío fijo:** "**1 · 1 · 1**". Etiqueta: "un problema, un responsable, un indicador."
+
+`prefers-reduced-motion`: mostrar directamente "1", "36:00 h" y "1 · 1 · 1".
+
+### 5.8 Principios (fila compacta de 5 iconos, recoge los valores de v1)
+
+- **Empezamos donde ocurre el trabajo.**
+- **Nos hacemos cargo de lo que implantamos.**
+- **Medimos con honestidad.**
+- **Diseñamos con quienes usarán la solución.**
+- **Invertimos en tecnología con criterio.**
+
+**CTA de sección (banda naranja):** ¿Tienes un problema con indicador? Empezamos por la Hora cero. → `#contacto` (motivo "Intervención HECHO")
+
+---
+
+## 6. Cómo se contrata la consultoría `#planes` {azul · acento naranja}
+
+**Eyebrow:** Precios de consultoría
+
+**Titular (H2):** Precio claro. Alcance acotado.
+
+**Subtítulo:** Elige cómo empezar. En los tres formatos aplica el método HECHO y sus reglas.
+
+**Tarjeta A · Intervención HECHO**
 - **Precio:** Presupuesto cerrado por hitos
-- **Incluye:** Alcance acotado, responsable del cliente, indicador acordado, prueba y medición.
-- **Ideal para:** Un problema concreto con fecha.
-- `[CTA]` Cuéntanos tu reto operativo → `#contacto` (motivo "Intervención operativa")
+- **Formato:** Hora cero → Ensayo → Contraste → Hábito. Anticipo y cobro por hito cerrado.
+- **Incluye:** Alcance acotado, responsable de tu equipo, indicador acordado, prueba en proceso, acta de contraste y plan de relevo.
+- **Ideal para:** Un problema concreto con fecha: una entrega, una rampa, una puesta en marcha.
+- `[CTA]` Cuéntanos tu reto → `#contacto` (motivo "Intervención HECHO")
 
-**Tarjeta B · Acompañamiento operativo anual** (destacada)
-- **Badge:** Recomendado para sostener la mejora
+**Tarjeta B · Trimestre de prueba** (destacada · badge "Empieza aquí")
+- **Precio:** 5.400 €
+- **Detalle:** Un trimestre de Órbita, sin compromiso de anualidad.
+- **Incluye:** 36 horas: tres jornadas en planta (una al mes, 8 h) y 12 h de preparación, análisis y seguimiento. Hoja Cero en la primera jornada.
+- **Microcopy:** Si funciona, seguimos. Si no, te quedas con la Hoja Cero y el tablero.
+- `[CTA primario]` Prueba un trimestre por 5.400 € → `#contacto` (motivo "Trimestre de prueba")
+
+**Tarjeta C · Acompañamiento anual (Órbita)**
 - **Precio:** 21.600 €/año
-- **Detalle de precio:** Facturación trimestral en 4 cuotas de 5.400 €. Sin IVA.
+- **Detalle de precio:** Cuatro cuotas trimestrales de 5.400 €.
 - **Incluye:**
   - 36 horas por trimestre
   - 3 jornadas en planta al trimestre (una al mes, 8 h)
   - 12 h trimestrales de preparación, análisis y seguimiento
   - Revisión mensual de indicadores y acciones
+  - Tablero mensual con el consumo de la bolsa
 - **Para:** Cuellos de botella recurrentes, rampas o entregas en riesgo.
-- **Letra pequeña:** La revisión mensual consume horas de la bolsa. La oferta detalla cómo computan los desplazamientos. Las jornadas extra requieren tu aprobación. Intervenciones intensivas, puestas en marcha y automatizaciones se presupuestan por proyecto.
-- `[CTA primario]` Prueba un trimestre por 5.400 € → `#contacto` (motivo "Trimestre de prueba")
-- **Microcopy bajo CTA:** Sin compromiso de anualidad. Si funciona, seguimos.
+- `[CTA]` Hablemos del acompañamiento anual → `#contacto` (motivo "Acompañamiento anual")
 
-**CTA de sección (banda naranja):** Empieza con un diagnóstico de capacidad. → `#contacto`
+**Letra pequeña (bajo las tarjetas):** Precios sin IVA. La revisión mensual consume horas de la bolsa. La oferta detalla cómo computan los desplazamientos. Las jornadas extra requieren tu aprobación. Intervenciones intensivas, puestas en marcha y automatizaciones se presupuestan por proyecto.
 
 ---
 
-## 5. MÖBIA Ecosystem `#ecosystem` {violeta #9B7BFF}
+## 7. MÖBIA Ecosystem `#ecosystem` {violeta #9B7BFF}
 
 **Eyebrow:** MÖBIA Ecosystem · Inteligencia de cadenas de valor
 
 **Titular (H2):** El mapa de tu cadena de valor.
 
-**Subtítulo:** Explora cada eslabón, compara empresas por capacidad y conecta con ellas. Elige un producto y una geografía: verás quién transforma qué, con qué capacidades y con qué evidencia.
+**Subtítulo:** Un directorio te dice quién existe. El mapa te dice quién puede hacerlo. Elige un producto y una geografía y recorre cada eslabón: quién transforma qué, con qué capacidades y con qué evidencia.
+
+**Mini-manifiesto (mismo componente tachado que 5.1, en violeta):**
+- ~~Buscar proveedores por nombre~~ → Buscarlos por lo que saben hacer.
+- ~~Listas de contactos sin contexto~~ → Empresas situadas en su eslabón.
+- ~~Datos sin fecha~~ → Fuente, fecha y nivel de verificación en cada ficha.
+- ~~Copiar y pegar en el CRM~~ → API a tu CRM y ERP.
 
 **Para quién (3 chips con icono):** Compras · Operaciones e industrialización · Desarrollo de negocio
 
-### 5.1 Cómo funciona (3 pasos)
+### 7.1 Cómo funciona (3 pasos)
 
-1. **Explora** — Consulta las entradas y salidas de cada eslabón, desde materiales hasta montaje y ensayo.
-2. **Compara** — Identifica empresas con capacidades similares. Filtra por proceso, geografía y nivel de verificación.
-3. **Conecta** — Accede a sus fichas y datos de contacto. O envíalas a tu CRM o ERP por API.
+1. **Explora** — Abre el producto y recorre sus eslabones: qué entra, qué sale, desde la chapa hasta el ensayo.
+2. **Compara** — Filtra empresas por proceso, geografía y nivel de verificación. Declarado y verificado, siempre separados.
+3. **Conecta** — Abre la ficha y contacta. O envíala a tu CRM o ERP por API.
 
 **Bloque "Qué ves en cada eslabón" (lista con iconos):**
 - Número de empresas identificadas
@@ -215,15 +392,16 @@ Alt: "Nave industrial con una línea naranja que marca el flujo de materiales y 
 - Fuente y fecha de cada dato
 - Capacidades declaradas y verificadas, diferenciadas
 
-**Principio de transparencia (frase destacada):** Cada mapa indica su cobertura, la fecha de actualización y el nivel de verificación. Una empresa presente en varios eslabones cuenta una sola vez en el filtro activo.
+**Principio de transparencia (frase destacada):** Sin letra pequeña en los datos. Cada mapa indica su cobertura, su fecha de actualización y su nivel de verificación. Una empresa presente en varios eslabones cuenta una sola vez en el filtro activo.
 
-### 5.2 Mapa interactivo · Ejemplo: cuadro eléctrico industrial
+### 7.2 Mapa interactivo `#mapa` · Ejemplo: cuadro eléctrico industrial
 
 **Etiqueta visible:** DEMO · Datos ilustrativos
 
 **Titular (H3):** Recorre un cuadro eléctrico industrial, eslabón a eslabón.
 
-**Texto:** Un responsable de compras necesita un segundo proveedor de pintura en polvo. Abre "Tratamiento superficial", filtra por acabado y compara las plantas que ofrecen esa capacidad. Así funciona el mapa.
+**Texto:** Necesitas un segundo proveedor de pintura en polvo. Antes: tres días de llamadas. Con el mapa: abres "Tratamiento superficial", filtras por acabado y comparas las plantas que ofrecen esa capacidad.
+> Nota: "tres días de llamadas" es una situación ilustrativa, no una métrica medida. Si se prefiere evitar cualquier cifra, usar "Antes: una ronda de llamadas."
 
 **Instrucción UI:** "Pulsa un eslabón para ver inputs, outputs, capacidades y empresas."
 
@@ -232,7 +410,7 @@ Alt: "Nave industrial con una línea naranja que marca el flujo de materiales y 
 **[IMG] fallback / fondo:** `photo-ecosystem-map.jpg`
 Alt: "Red 3D de eslabones conectados: materiales, componentes, ensamblaje y distribución, con empresas agrupadas por capacidad."
 
-**Datos para el componente (copiar tal cual a `data/value-chain-demo.json` o embebido):**
+**Datos para el componente (copiar tal cual a `data/value-chain-demo.json` o embebido; sin cambios respecto a v1):**
 
 ```json
 {
@@ -380,44 +558,44 @@ Alt: "Red 3D de eslabones conectados: materiales, componentes, ensamblaje y dist
 - Badges de verificación: "Verificada" / "Declarada"
 - Orden: "Ordenar por: Relevancia técnica · Puntuación de compradores"
 
-### 5.3 Precios Ecosystem (3 tarjetas + 1 línea)
+### 7.3 Precios Ecosystem `#ecosystem-precios` (3 tarjetas + 1 línea)
 
-**Titular (H3):** Paga por lo que usas.
-**Subtítulo:** Suscripción por dispositivos para tu equipo. API por organización para tus sistemas.
+**Titular (H3):** Paga por lo que usas. Ni un dispositivo más.
+**Subtítulo:** Suscripción por bloques de dispositivos para tu equipo. API por organización para tus sistemas.
 
 **Tarjeta 1 · Ecosystem web**
 - **Precio:** 69 €/mes por bloque
 - **Unidad:** Hasta 3 dispositivos registrados por bloque
 - **Incluye:** Mapas, búsqueda, zoom, fichas y actualizaciones.
 - **Ejemplo:** 1–3 dispositivos: 69 €/mes · 4–6 dispositivos: 138 €/mes
-- `[CTA]` Solicita una demo
+- `[CTA]` Pide una demo con tu búsqueda real → `#contacto` (motivo "MÖBIA Ecosystem")
 
 **Tarjeta 2 · API de producción** (destacada)
 - **Precio:** 399 €/mes por organización
 - **Incluye:** Consultas de productos, eslabones, empresas y capacidades con identificadores estables, fuente y fecha. Cuota de consultas y derechos de uso definidos por contrato. Entorno de pruebas y documentación.
 - **Para:** Tu CRM, ERP o integrador autorizado.
 - **Microcopy:** Se suma a la suscripción web.
-- `[CTA]` Habla con nosotros sobre la API
+- `[CTA]` Habla con nosotros sobre la API → `#contacto` (motivo "API / conector CRM-ERP")
 
 **Tarjeta 3 · Conector e implantación**
 - **Precio:** 3.500 € por implantación (pago único)
 - **Incluye:** Configuración, mapeo, pruebas y puesta en marcha.
 - **Microcopy:** Integraciones complejas, según alcance.
-- `[CTA]` Pide una propuesta
+- `[CTA]` Pide una propuesta → `#contacto` (motivo "API / conector CRM-ERP")
 
-**Línea inferior · Estudio a medida:** ¿Necesitas una cadena que aún no está mapeada? Presupuestamos cobertura, geografía y validación por cadena. → `#contacto` (motivo "Ecosystem")
+**Línea inferior · Estudio a medida:** ¿Tu cadena aún no está en el mapa? Presupuestamos cobertura, geografía y validación por cadena. → `#contacto` (motivo "MÖBIA Ecosystem")
 
-**Bloque API (banda con icono `</>`):**
-- **Titular:** API para CRM y ERP.
+**Bloque API `#api` (banda con icono `</>`):**
+- **Titular:** Del mapa a tu CRM. Sin copiar y pegar.
 - **Texto:** Crea o enriquece cuentas en tu CRM tras confirmar coincidencias. Envía fichas candidatas a tu ERP para compras y homologación. Con revisión humana, permisos por organización, registro de sincronización y límites de uso.
 
 **Nota de precios:** Precios sin IVA.
 
-### 5.4 Para proveedores · Fichas comerciales y podio
+### 7.4 Para proveedores `#proveedores` · Fichas comerciales y podio
 
 **Eyebrow:** Para proveedores
 
-**Titular (H3):** Que te encuentren en el eslabón donde compites.
+**Titular (H3):** Que te encuentren por lo que sabes hacer.
 
 **Subtítulo:** Activa una ficha comercial en cada eslabón donde tu capacidad esté comprobada. Ficha editable, enlace a tu web, canal de solicitudes y estadísticas de visitas, clics y contactos.
 
@@ -432,172 +610,128 @@ Alt: "Red 3D de eslabones conectados: materiales, componentes, ensamblaje y dist
 **Todos los planes incluyen:** ficha editable · enlace a tu web · canal para recibir solicitudes · estadísticas.
 
 **Bloque "Plazas limitadas" (badge):**
-- **Titular:** 3 plazas Gold y 7 Bronce por eslabón y mercado.
+- **Titular:** 3 plazas Gold y 7 Bronce por eslabón y mercado. Ni una más.
 - **Texto:** Las fichas deben cumplir los filtros técnicos de la búsqueda. Si las plazas están ocupadas, entras en lista de espera y el nivel destacado se cobra al activarse. El bloque destacado y los anuncios se etiquetan siempre como promoción.
 
 **Bloque "Reseñas verificadas":**
-- **Titular:** Reseñas de compradores con experiencia real.
-- **Texto:** Solo opinan organizaciones con una experiencia verificable con el proveedor. Una valoración activa por organización, proveedor y eslabón, con el mismo peso. Mostramos nota, número de aportaciones y fechas. El proveedor puede responder y existe un canal de reclamaciones.
+- **Titular:** Opina quien ha trabajado contigo. Nadie más.
+- **Texto:** Solo valoran organizaciones con una experiencia verificable con el proveedor. Una valoración activa por organización, proveedor y eslabón, con el mismo peso. Mostramos nota, número de aportaciones y fechas. El proveedor puede responder y existe un canal de reclamaciones.
 - **Frase de cierre:** Capacidad, reputación y promoción, en la misma búsqueda. Y siempre distinguibles.
 
 **CTAs:**
 - `[CTA primario]` Activa tu ficha Platino gratis 3 meses → `#contacto` (motivo "Ficha de proveedor")
-- `[CTA secundario]` Consultar plazas disponibles
+- `[CTA secundario]` Consultar plazas disponibles → `#contacto` (motivo "Ficha de proveedor")
 
 ---
 
-## 6. Industrial & Energy `#industrial-energy` {naranja #FF7A1A · lima #A4D42A}
+## 8. En el horizonte · Próximamente `#proximamente` {neutro atenuado · acentos naranja #FF7A1A / lima #A4D42A}
 
-**Eyebrow:** Robótica y operaciones autónomas
+> Bloque compacto: una sola fila (o dos tarjetas pequeñas) sobre fondo oscuro con menos contraste que el resto. Sin galería, sin pestañas, sin tabla de submarcas. Badge "Próximamente" visible en cada tarjeta.
 
-**Titular (H2):** Convertimos el caos industrial en flujo.
+**Eyebrow:** En el horizonte
 
-**Subtítulo:** Diseñamos, integramos y operamos soluciones robóticas multimarca. Elegimos el equipo según el proceso, coordinamos varias tecnologías y sostenemos el despliegue.
+**Titular (H2, tamaño menor que el resto de H2):** Lo que viene: robótica para industria y energía.
 
-**Selector / pestañas:** "MÖBIA Industrial" · "MÖBIA Energy"
+**Subtítulo:** Cuando una necesidad se repite en varias plantas, la convertimos en solución. Estamos preparando dos líneas nuevas.
 
-### 6.1 Pestaña MÖBIA Industrial {naranja}
+**Tarjeta 1 · MÖBIA Industrial** {naranja} · badge "Próximamente"
 - **Claim:** Make industry move.
-- **Titular:** Hacemos que tu industria no se detenga.
-- **Texto:** Intralogística autónoma que convierte operaciones complejas en flujos seguros, visibles y escalables.
-- **Ecosistema (fila de iconos con "+" y "→"):** AMR / AGV multimarca + Carretillas y equipos manuales + Sensores y RTLS + WMS / MES / ERP → MÖBIA Flow control tower
-- **Lo que hacemos:** 1. Diagnóstico de la operación y estrategia de automatización · 2. Ingeniería e integración llave en mano · 3. Software de gestión de flotas (MÖBIA Flow)
-- **Resultados que buscamos:** Más productividad · Menos tiempos muertos · Menos costes · Más seguridad y trazabilidad · Flexibilidad para cambiar
-- **[IMG]** `photo-amr.jpg` — Alt: "Dos robots móviles autónomos en el pasillo de un almacén industrial."
-- **[IMG] secundaria:** `photo-amr-fleet.jpg` — Alt: "Flota de robots móviles circulando por una planta." · `photo-cobots.jpg` — Alt: "Brazos robóticos colaborativos en una línea de montaje."
+- **Texto:** Intralogística autónoma multimarca: robots móviles, sensores y una capa de control conectada a tus sistemas. Para que el flujo de materiales no se detenga.
+- `[CTA]` Avísame → `#contacto` (motivo "Lista de espera MÖBIA Industrial")
+- **[IMG] opcional (miniatura):** `photo-amr.jpg` — Alt: "Dos robots móviles autónomos en el pasillo de un almacén industrial."
 
-### 6.2 Pestaña MÖBIA Energy {lima}
+**Tarjeta 2 · MÖBIA Energy** {lima} · badge "Próximamente"
 - **Claim:** Move energy forward.
-- **Titular:** Hacemos que la energía opere con más autonomía.
-- **Texto:** Soluciones robotizadas para construir, inspeccionar y mantener infraestructuras energéticas con más seguridad, más datos y más eficiencia.
-- **Lo que hacemos:** 1. Diagnóstico y roadmap: priorizamos por retorno, seguridad y madurez tecnológica · 2. Pilotos medibles de inspección, logística de obra, vigilancia y mantenimiento · 3. Ingeniería e integración con SCADA, CMMS y sistemas de planta · 4. MÖBIA Flow control tower: robots, sensores y activos en una capa digital única
-- **Sectores y aplicaciones (4 tarjetas con imagen):**
-  - **Solar** — Logística, montaje, inspección, limpieza. `photo-solar.jpg` — Alt: "Robot terrestre entre filas de paneles solares."
-  - **Eólica** — Inspección, mantenimiento, soporte a operaciones. `photo-eolica.jpg` — Alt: "Dron inspeccionando la pala de un aerogenerador."
-  - **BESS / subestaciones** — Rondas autónomas, termografía, detección de anomalías. `photo-bess.jpg` — Alt: "Parque de almacenamiento de baterías y subestación."
-  - **Gas / nuclear / entornos críticos** — Teleoperación, inspección remota, seguridad. `photo-nuclear.jpg` — Alt: "Robot de inspección sobre orugas en una instalación industrial crítica."
-- **Resultados que buscamos:** Menos riesgo para las personas · Más disponibilidad de activos · Menos tiempos y costes · Más trazabilidad y evidencias · Flexibilidad para escalar
-- **[IMG] principal:** `photo-energy-robot.jpg` — Alt: "Robot de inspección y robot móvil junto a contenedores de baterías, con un dron y aerogeneradores al fondo."
+- **Texto:** Robótica para construir, inspeccionar y mantener activos energéticos: solar, eólica, almacenamiento y entornos críticos. Más seguridad y más datos en campo.
+- `[CTA]` Avísame → `#contacto` (motivo "Lista de espera MÖBIA Energy")
+- **[IMG] opcional (miniatura):** `photo-energy-robot.jpg` — Alt: "Robot de inspección y robot móvil junto a contenedores de baterías, con un dron y aerogeneradores al fondo."
 
-### 6.3 Submarcas (5 tarjetas compactas, comunes a ambas pestañas)
+**Línea bajo las tarjetas (texto pequeño):** Habrá proyectos llave en mano, software de gestión de flotas, soporte y robótica como servicio. Te avisamos cuando esté listo.
 
-| Submarca | Qué es | Cómo se contrata |
-|----------|--------|------------------|
-| **MÖBIA Integrate** | Consultoría, ingeniería y despliegue llave en mano. Industria: AMR/AGV, sensores e integración. Energía: robots terrestres, drones, visión y teleoperación. | Proyecto por hitos |
-| **MÖBIA Flow** | Gestión de flotas y tareas (FMS) y control tower. Se integra con WMS, MES y ERP en industria; con SCADA y sistemas de mantenimiento en energía. | Licencia anual por instalación |
-| **MÖBIA Care** | Soporte y operación acordada para que el sistema siga rindiendo. | Servicio recurrente |
-| **RaaS** | Robótica como servicio: una cuota por sistema operativo que incluye equipo, software y soporte. | Cuota por sistema |
-| **MÖBIA Motion** | Plataformas robóticas propias. En desarrollo: se lanzarán cuando la repetición de necesidades y el coste total lo justifiquen. Hoy desplegamos equipos multimarca. | Próximamente |
-
-**[IMG] Flow:** `photo-control-tower.jpg` — Alt: "Panel de control con el estado de la flota, tareas y activos en tiempo real."
-
-**Por qué MÖBIA (lista con checks):** Visión industrial y energética · Neutral y multimarca · Tecnología práctica y escalable · Enfoque en seguridad y retorno · Acompañamiento continuo
-
-**CTAs:**
-- `[CTA primario]` Cuéntanos tu reto → `#contacto` (motivo "Robótica / Industrial & Energy")
-- `[CTA secundario]` Propón un piloto
-
-**Microcopy bajo CTA:** Empezamos con un piloto pagado y medible. Si funciona, lo repetimos en otras instalaciones.
+**Alternativa de captura (si se prefiere no enviar al formulario largo):** campo único inline.
+- Label: "Tu email profesional"
+- Selector: "Me interesa: Industrial · Energy · Ambas"
+- Botón: "Avísame"
+- Éxito: "Hecho. Te escribiremos cuando abramos la línea."
+- Error: "Introduce un email válido."
+- Legal: "Solo usaremos tu email para avisarte del lanzamiento. [Política de privacidad]"
 
 ---
 
-## 7. Cómo trabajamos + valores `#metodo` {azul #29B6F6}
-
-**Eyebrow:** Cómo trabajamos
-
-**Titular (H2):** Empezamos donde ocurre el trabajo.
-
-**Subtítulo:** Un método común para cada intervención, despliegue o mapa. Sin informes que se quedan en un cajón.
-
-### 7.1 Método (4 pasos en línea temporal)
-
-1. **Diagnóstico** — Observamos la operación, contrastamos datos y medimos el punto de partida. Definimos problema, responsable e indicador.
-2. **Desarrollo** — Diseñamos el cambio con quienes lo van a usar y lo probamos en tu proceso.
-3. **Implantación** — Ponemos la mejora en marcha con tu equipo y verificamos su efecto con datos.
-4. **Acompañamiento** — Sostenemos la mejora, atendemos nuevos cuellos de botella y dejamos al equipo preparado.
-
-### 7.2 Valores (5 tarjetas)
-
-- **Empezamos donde ocurre el trabajo.** Observamos la operación, contrastamos datos y acordamos qué cambio se va a probar.
-- **Nos hacemos cargo de lo que implantamos.** Participamos en la ejecución y dejamos al equipo preparado para sostener la mejora.
-- **Medimos con honestidad.** Mostramos el punto de partida, el resultado y la fuente de la evidencia. En Ecosystem, indicamos cobertura, fecha y nivel de verificación.
-- **Diseñamos con quienes usarán la solución.** Compras, ingeniería, operación y mantenimiento participan según el caso.
-- **Invertimos en tecnología con criterio.** Comparamos casos y probamos qué merece producto y qué se adapta por cliente.
-
-**Frase de cierre (visión):** Desde Valencia, construimos una empresa tecnológica europea capaz de repetir soluciones operativas en decenas de instalaciones.
-
----
-
-## 8. Pulso del sector `#pulso` {neutro, acentos por línea}
+## 9. Pulso del sector `#pulso` {neutro, acentos por línea}
 
 **Eyebrow:** Pulso del sector
 
 **Titular (H2):** Lo que mueve a la industria y la energía.
 
-**Subtítulo:** Datos públicos y temas que seguimos de cerca. Con fuente.
+**Subtítulo:** Datos públicos y temas que seguimos de cerca. Con fuente, como todo lo que hacemos.
 
 **Formato:** noria / carrusel de tarjetas en bucle (autoplay lento, pausable, controles "Anterior" / "Siguiente" / "Pausar"). Cada tarjeta: etiqueta de línea (color), cifra o titular, texto de 1–2 líneas, fuente.
 
-**Tarjetas iniciales (datos con fuente pública citada en el plan):**
+**Tarjetas con dato (fuente pública citada en el plan):**
 
 1. {azul · Industria} **75 %** — de los fabricantes españoles encuestados usa varias tecnologías digitales avanzadas. *Fuente: BEI, Encuesta de inversión en España 2025.*
-2. {lima · Energía} **1.454** — parques eólicos en operación en España. *Fuente: AEE (vía Europa Press).*
-3. {lima · Energía} **5** — emplazamientos nucleares en España. *Fuente: MITECO.*
+2. {azul · Energía} **1.454** — parques eólicos en operación en España. *Fuente: AEE (vía Europa Press).*
+3. {azul · Energía} **5** — emplazamientos nucleares en España. *Fuente: MITECO.*
 4. {violeta · Ecosystem} **16.577** — empresas industriales españolas con 20 o más asalariados. *Fuente: INE, DIRCE a 1 de enero de 2025.*
 5. {naranja · Industria} **373** — establecimientos manufactureros de 100 o más asalariados en la Comunitat Valenciana. *Fuente: IVACE, Estrategia de Reindustrialización de la Comunitat Valenciana.*
 6. {violeta · Ecosystem} **45.390** — empresas industriales españolas con seis o más asalariados. *Fuente: INE, DIRCE a 1 de enero de 2025.*
 
-**Tarjetas temáticas (sin cifra, editoriales de MÖBIA):**
+**Tarjetas editoriales (sin cifra):**
 
-7. {naranja} **Segundo proveedor** — Cuando una entrega está en riesgo, encontrar capacidad alternativa por eslabón es más rápido con un mapa que con un directorio.
-8. {lima} **Inspección robotizada** — Robots terrestres y drones para rondas, termografía e inspección en activos solares, eólicos y BESS.
-9. {azul} **Rampas y nuevas líneas** — El cuello de botella rara vez está donde se espera. Medirlo primero ahorra inversión.
+7. {violeta} **Segundo proveedor** — Cuando una entrega está en riesgo, encontrar capacidad alternativa por eslabón es más rápido con un mapa que con un directorio.
+8. {azul} **Rampas y nuevas líneas** — El cuello de botella rara vez está donde se espera. Medirlo primero ahorra inversión.
+9. {naranja} **Hecho, no dicho** — Una mejora que nadie implanta no es una mejora. Es un documento.
 
 **Pie de sección:** Datos citados de fuentes públicas. Consulta la fuente original para su contexto y fecha.
 
 ---
 
-## 9. FAQ `#faq` {neutro}
+## 10. FAQ `#faq` {neutro}
 
 **Eyebrow:** Preguntas frecuentes
-**Titular (H2):** Lo que nos suelen preguntar.
+**Titular (H2):** Lo que nos suelen preguntar. Sin rodeos.
 
-1. **¿Qué tipo de problemas resolvéis en una intervención?**
-   Cuellos de botella, falta de capacidad, planificación, flujo de materiales, rampas de producción, puestas en marcha, disponibilidad y mantenimiento. Siempre con un problema concreto, un responsable y un indicador que podamos medir antes y después.
+1. **¿Qué es el método HECHO?**
+   Nuestra forma de trabajar en cinco fases: Hora cero (medimos el punto de partida en planta), Ensayo (probamos el cambio en tu proceso), Contraste (lo implantamos y verificamos el efecto), Hábito (lo dejamos en manos de tu equipo) y Órbita (acompañamiento mensual, si lo necesitas). Cada fase termina con un entregable concreto, no con un informe.
 
-2. **¿Cuánto dura y cuánto cuesta una intervención?**
-   Depende del alcance. Presupuestamos cada intervención por hitos, con anticipo y entregables claros. Si necesitas continuidad, el acompañamiento anual cuesta 21.600 €/año sin IVA, en cuatro cuotas trimestrales de 5.400 €.
+2. **¿Qué tipo de problemas resolvéis?**
+   Cuellos de botella, falta de capacidad, planificación, flujo de materiales, rampas de producción, puestas en marcha, disponibilidad y mantenimiento. En industria y en energía. Siempre con un problema concreto, un responsable y un indicador.
 
-3. **¿Puedo probar el acompañamiento antes de comprometerme un año?**
-   Sí. Puedes contratar un trimestre por 5.400 € sin IVA. Incluye 36 horas: tres jornadas en planta y 12 horas de preparación, análisis y seguimiento. Después decides si continuar con la anualidad.
+3. **¿Y si no tenemos claro el indicador?**
+   Lo definimos juntos en la Hora cero. Pero es una regla: si no hay un indicador medible, no empezamos la implantación. Preferimos decírtelo al principio que cobrarte por algo que nadie podrá verificar.
 
-4. **¿Trabajáis con nuestro equipo o lo hacéis vosotros?**
-   Con vuestro equipo. Implantamos la mejora junto a quienes llevan la operación y dejamos al equipo preparado para sostenerla. Cuando el problema lo requiere, sumamos especialistas.
+4. **¿Cuánto cuesta?**
+   Las intervenciones se presupuestan cerradas por hitos, con anticipo. El acompañamiento anual cuesta 21.600 €/año en cuatro cuotas trimestrales de 5.400 €. Puedes probar un trimestre por 5.400 € sin compromiso de anualidad. Precios sin IVA.
 
-5. **¿De dónde salen los datos de MÖBIA Ecosystem y cómo sé si son fiables?**
-   De fuentes públicas con términos compatibles y de aportaciones autorizadas. Cada dato lleva fuente y fecha, y cada mapa indica su cobertura y distingue capacidades declaradas de verificadas.
+5. **¿Trabajáis con nuestro equipo o lo hacéis vosotros?**
+   Con vuestro equipo. Implantamos junto a quienes llevan la operación y dejamos un plan de relevo para que lo sostengan. Cuando el problema lo requiere, sumamos especialistas. Ninguna jornada extra se hace sin tu aprobación.
 
-6. **¿Puedo conectar Ecosystem con mi CRM o ERP?**
-   Sí. La API de producción (399 €/mes por organización) permite consultar productos, eslabones, empresas y capacidades. La implantación del conector cuesta 3.500 € por implantación. La primera integración incluye revisión humana, permisos por organización y registro de sincronización.
+6. **¿De dónde salen los datos de MÖBIA Ecosystem y cómo sé si son fiables?**
+   De fuentes públicas con términos compatibles y de aportaciones autorizadas. Cada dato lleva fuente y fecha, cada mapa indica su cobertura y distinguimos capacidades declaradas de verificadas.
 
-7. **Soy proveedor: ¿cómo aparezco en el mapa y qué significa estar destacado?**
-   El mapa muestra las empresas identificadas con sus capacidades. Además, puedes activar una ficha comercial por eslabón: Platino (4 €/mes, 3 meses gratis), Bronce (9 €/mes, puestos 4–10) o Gold (12 €/mes, puestos 1–3 y anuncios). Las posiciones destacadas se etiquetan como promoción y hay plazas limitadas por eslabón y mercado.
+7. **¿Puedo conectar Ecosystem con mi CRM o ERP?**
+   Sí. La API de producción cuesta 399 €/mes por organización y se suma a la suscripción web. La implantación del conector cuesta 3.500 € (pago único). La primera integración incluye revisión humana, permisos por organización y registro de sincronización.
 
-8. **¿Con qué marcas de robots trabajáis?**
-   Somos neutrales y multimarca: elegimos AMR, AGV, robots terrestres o drones según el proceso. MÖBIA Flow coordina flotas de distintos fabricantes. Nuestras plataformas propias (MÖBIA Motion) están en desarrollo.
+8. **¿Hacéis robótica?**
+   Está en camino. MÖBIA Industrial (intralogística autónoma) y MÖBIA Energy (robótica para activos energéticos) son nuestras próximas líneas. Si te interesa, apúntate a la lista de espera y te avisamos.
 
-9. **¿Dónde trabajáis?** *(opcional, si el diseño admite 9)*
+*(Opcional, si el diseño admite 9-10)*
+9. **Soy proveedor: ¿cómo aparezco en el mapa?**
+   El mapa muestra las empresas identificadas con sus capacidades. Además, puedes activar una ficha comercial por eslabón: Platino (4 €/mes, 3 meses gratis), Bronce (9 €/mes, puestos 4–10) o Gold (12 €/mes, puestos 1–3 y anuncios). Las posiciones destacadas se etiquetan como promoción.
+
+10. **¿Dónde trabajáis?**
    Tenemos base en Valencia. En industria empezamos por fabricantes de la Comunitat Valenciana; en energía trabajamos en toda España.
 
 ---
 
-## 10. Contacto `#contacto` {azul #29B6F6}
+## 11. Contacto `#contacto` {azul #29B6F6}
 
 **Eyebrow:** Contacto
 
-**Titular (H2):** Empecemos por tu reto operativo.
+**Titular (H2):** Empecemos por la Hora cero.
 
-**Subtítulo:** Cuéntanos qué limita tu operación o qué capacidad buscas. Te respondemos en 2 días laborables con una propuesta de siguiente paso.
+**Subtítulo:** Cuéntanos qué limita tu operación o qué capacidad buscas. Te respondemos en 2 días laborables con un siguiente paso concreto. Sin presentaciones comerciales de 40 diapositivas.
 > Nota: confirmar con MÖBIA el compromiso de "2 días laborables" antes de publicar; si no, usar "Te respondemos lo antes posible."
 
 **Datos de contacto (columna lateral):**
@@ -614,21 +748,29 @@ Alt: "Red 3D de eslabones conectados: materiales, componentes, ensamblaje y dist
 | Cargo | texto | No | "Ej.: Director de operaciones" |
 | Email profesional | email | Sí | "nombre@empresa.com" |
 | Teléfono | tel | No | "+34 600 000 000" |
-| Motivo | select | Sí | Diagnóstico de capacidad · Intervención operativa · Trimestre de prueba de acompañamiento · MÖBIA Ecosystem (demo o suscripción) · API / conector CRM-ERP · Ficha de proveedor · Robótica / Industrial & Energy · Otro |
+| Motivo | select | Sí | Intervención HECHO · Trimestre de prueba (5.400 €) · Acompañamiento anual · MÖBIA Ecosystem (demo o suscripción) · API / conector CRM-ERP · Ficha de proveedor · Lista de espera MÖBIA Industrial · Lista de espera MÖBIA Energy · Otro |
 | Sector | select | No | Industria · Energía solar · Eólica · BESS / redes · Nuclear / gas · Hidráulica · Otro |
-| Cuéntanos tu reto | textarea | Sí | "Qué está pasando, desde cuándo y qué indicador te preocupa." |
+| Cuéntanos tu reto | textarea | Sí* | "Qué está pasando, desde cuándo y qué indicador te preocupa." |
 | Privacidad | checkbox | Sí | "He leído y acepto la [política de privacidad]." |
 | Comunicaciones | checkbox | No | "Quiero recibir novedades de MÖBIA (máx. una vez al mes)." |
 
+\* Si el motivo es "Lista de espera MÖBIA Industrial/Energy", el textarea pasa a opcional y cambia su placeholder a: "Opcional: qué proceso o activo te gustaría automatizar."
+
+**Placeholder dinámico del textarea por motivo (opcional):**
+- Intervención HECHO / Trimestre / Anual: "Qué está pasando, desde cuándo y qué indicador te preocupa."
+- Ecosystem / API: "Qué producto o capacidad buscas, en qué geografía y qué sistema usáis (CRM/ERP)."
+- Ficha de proveedor: "En qué eslabones compites y qué capacidades tienes comprobadas."
+
 **Botón:** Enviar mensaje
 **Estado enviando:** Enviando…
-**Éxito:** "Gracias. Hemos recibido tu mensaje y te escribiremos pronto a {email}."
+**Éxito:** "Hecho. Hemos recibido tu mensaje y te escribiremos pronto a {email}."
+**Éxito (lista de espera):** "Hecho. Estás en la lista. Te avisaremos en cuanto abramos MÖBIA {Industrial|Energy}."
 **Error genérico:** "No hemos podido enviar el mensaje. Inténtalo de nuevo o escríbenos a hola@mobia.es."
 **Errores de campo:**
 - Requerido: "Este campo es obligatorio."
 - Email: "Introduce un email válido."
 - Privacidad: "Necesitamos tu consentimiento para responderte."
-- Reto (mín. 20 caracteres): "Cuéntanos un poco más para preparar la respuesta."
+- Reto (mín. 20 caracteres): "Cuéntanos un poco más. Con dos frases nos basta para preparar la Hora cero."
 
 **Texto legal bajo el botón:** Usaremos tus datos solo para responder a tu solicitud. Puedes ejercer tus derechos escribiendo a hola@mobia.es.
 
@@ -636,16 +778,16 @@ Alt: "Red 3D de eslabones conectados: materiales, componentes, ensamblaje y dist
 
 ---
 
-## 11. Footer {neutro}
+## 12. Footer {neutro}
 
 **Logo + claim:** MÖBIA · Operaciones en movimiento.
 
-**Columna Líneas:** Intervenciones operativas · MÖBIA Ecosystem · MÖBIA Industrial · MÖBIA Energy
-**Columna Producto:** Integrate · Flow · Care · RaaS · Motion (próximamente)
-**Columna Empresa:** Cómo trabajamos · Pulso del sector · Preguntas frecuentes · Contacto
+**Columna Qué hacemos:** Consultoría de operaciones · Método HECHO · Precios · MÖBIA Ecosystem · Para proveedores
+**Columna Próximamente:** MÖBIA Industrial · MÖBIA Energy (texto atenuado + badge "Pronto", enlazan a `#proximamente`)
+**Columna Empresa:** Pulso del sector · Preguntas frecuentes · Contacto
 **Columna Contacto:** hola@mobia.es *(placeholder)* · Valencia, España
 
-**Línea de claims (pequeña):** Más capacidad. Mejor flujo. · El mapa de tu cadena de valor. · Make industry move. · Move energy forward.
+**Línea de claims (pequeña):** Hecho, no dicho. · Más capacidad. Mejor flujo. · El mapa de tu cadena de valor.
 
 **Legal:** © 2026 MÖBIA. Todos los derechos reservados. · Aviso legal · Política de privacidad · Política de cookies
 **Nota de precios:** Todos los precios se muestran sin IVA.
@@ -654,37 +796,35 @@ Alt: "Red 3D de eslabones conectados: materiales, componentes, ensamblaje y dist
 
 ---
 
-## Anexo A · Textos alt (resumen)
+## Anexo A · Textos alt
 
-| Archivo | Alt |
-|---------|-----|
-| photo-planta.jpg | Nave industrial con una línea naranja que marca el flujo de materiales y una diana sobre la máquina cuello de botella. |
-| photo-industria-energia.jpg | Planta industrial y parque de baterías con paneles solares, separados por una línea azul. |
-| photo-energy-robot.jpg | Robot de inspección y robot móvil junto a contenedores de baterías, con un dron y aerogeneradores al fondo. |
-| photo-amr.jpg | Dos robots móviles autónomos en el pasillo de un almacén industrial. |
-| photo-ecosystem-map.jpg | Red 3D de eslabones conectados: materiales, componentes, ensamblaje y distribución. |
-| photo-solar.jpg | Robot terrestre entre filas de paneles solares. |
-| photo-eolica.jpg | Dron inspeccionando la pala de un aerogenerador. |
-| photo-bess.jpg | Parque de almacenamiento de baterías y subestación. |
-| photo-nuclear.jpg | Robot de inspección sobre orugas en una instalación industrial crítica. |
-| photo-control-tower.jpg | Panel de control con el estado de la flota, tareas y activos en tiempo real. |
-| photo-amr-fleet.jpg | Flota de robots móviles circulando por una planta. |
-| photo-cobots.jpg | Brazos robóticos colaborativos en una línea de montaje. |
+| Archivo | Uso v2 | Alt |
+|---------|--------|-----|
+| photo-planta.jpg | Hero (fondo), #consultoria | Nave industrial con una línea naranja que marca el flujo de materiales y una diana sobre la máquina cuello de botella. |
+| photo-bess.jpg | #consultoria (Energía) | Contenedores de almacenamiento de baterías en un parque energético al atardecer. |
+| photo-industria-energia.jpg | Opcional en #mobia | Planta industrial y parque de baterías con paneles solares, separados por una línea azul. |
+| photo-ecosystem-map.jpg | #ecosystem | Red 3D de eslabones conectados: materiales, componentes, ensamblaje y distribución. |
+| photo-control-tower.jpg | #contacto (fondo) | Panel de control de operaciones. |
+| photo-amr.jpg | #proximamente (miniatura) | Dos robots móviles autónomos en el pasillo de un almacén industrial. |
+| photo-energy-robot.jpg | #proximamente (miniatura) | Robot de inspección y robot móvil junto a contenedores de baterías, con un dron y aerogeneradores al fondo. |
+| photo-solar.jpg, photo-eolica.jpg, photo-nuclear.jpg, photo-amr-fleet.jpg, photo-cobots.jpg | **Sin uso en v2** | Reservar para cuando se lancen Industrial y Energy. |
 
-*(Revisar los alt de solar, eólica, nuclear, amr-fleet y cobots tras ver la imagen final; se han redactado por su nombre de archivo.)*
+## Anexo B · Botones (inventario v2)
 
-## Anexo B · Botones (inventario)
-
-Hablemos · Empieza con un diagnóstico de capacidad · Explora el mapa de cadena de valor · Ver intervenciones · Ver Ecosystem · Ver Industrial & Energy · Cuéntanos tu reto operativo · Prueba un trimestre por 5.400 € · Solicita una demo · Habla con nosotros sobre la API · Pide una propuesta · Activa tu ficha Platino gratis 3 meses · Consultar plazas disponibles · Cuéntanos tu reto · Propón un piloto · Ver empresas del eslabón · Enviar mensaje
+Hablemos · Prueba un trimestre · Ver el método · Explora el mapa demo · Ver precios · Ver consultoría · Ver Ecosystem · Cuéntanos tu reto · Prueba un trimestre por 5.400 € · Hablemos del acompañamiento anual · Pide una demo con tu búsqueda real · Habla con nosotros sobre la API · Pide una propuesta · Activa tu ficha Platino gratis 3 meses · Consultar plazas disponibles · Ver empresas del eslabón · Avísame · Enviar mensaje
 
 ## Anexo C · Notas para el equipo (no publicar)
 
-1. **Email placeholder:** `hola@mobia.es` es un marcador. Los carteles usan `hello@mobiaindustrial.com` y `hello@mobiaenergy.com`; el brief cita `hello@mobia…`. Confirmar dominio y buzón definitivos antes de publicar.
-2. **Precios de Ecosystem y fichas:** el plan los presenta como "hipótesis de venta". Se publican como precios porque así lo indica el rol, pero conviene que MÖBIA los confirme. Platino es el plan de entrada (4 €) y Gold el superior (12 €): la nomenclatura es la del plan, aunque resulte contraintuitiva; valorar renombrar.
-3. **No publicados a propósito:** precios modelados de intervención (18/22 k€), Flow (9/12 k€), Care y RaaS (54/66 k€), TAM/SAM, facturación prevista, márgenes, DAFO y dependencia del fundador. Son escenarios internos.
-4. **Datos DEMO del mapa:** número de empresas, verificadas, fichas "Empresa Demo A/B/C" y valoraciones son ficticios. Mantener siempre la etiqueta "DEMO" visible. No sustituir por nombres reales sin permiso de uso de datos.
-5. **Pulso del sector:** las cifras provienen de las fuentes citadas en el plan; verificar fecha y enlace de cada fuente antes de publicar. Para noticias reales futuras, alimentar la noria desde `data/` con titular, fuente, URL y fecha.
-6. **Sin testimonios ni logos de clientes:** el plan no aporta referencias autorizadas. Reservar espacio para "Casos" cuando existan.
-7. **Errata en cartel industrial:** dice "CAOS IMDUSTRIAL"; en web se usa la forma correcta "caos industrial".
-8. **Compromiso de respuesta** ("2 días laborables") pendiente de confirmar.
-9. **MÖBIA Motion** se comunica como "en desarrollo / próximamente", coherente con el plan y los carteles.
+1. **Método HECHO:** nombre y fases son propuesta de marca de esta iteración (H Hora cero · E Ensayo · C Contraste · H Hábito · O Órbita). Comprobar disponibilidad del nombre como marca antes de registrarlo. Los entregables (Hoja Cero, Ficha de cambio, Acta de contraste, Plan de relevo, Tablero mensual) son compromisos de proceso coherentes con el plan; MÖBIA debe confirmar que los entregará así en cada encargo.
+2. **Sin garantías económicas:** la web no promete ahorros, mejoras porcentuales, devoluciones ni resultados. Solo compromisos de proceso ("si no hay indicador, no empezamos", "no cerramos un hito sin evidencia"). No añadir cifras de resultado hasta tener casos autorizados.
+3. **Comparativa tradicional vs. HECHO:** describe enfoques genéricos. No nombrar competidores (Improven, Ingeteam, Kompass, D&B, Resilinc u otros).
+4. **"Si funciona, seguimos. Si no, te quedas con la Hoja Cero y el tablero":** es un compromiso de entregable, no de devolución. Validar con MÖBIA.
+5. **Email placeholder:** `hola@mobia.es` es un marcador. Los carteles usan `hello@mobiaindustrial.com` y `hello@mobiaenergy.com`. Confirmar dominio y buzón definitivos.
+6. **Precios de Ecosystem y fichas:** el plan los presenta como hipótesis de venta. Se publican como precios; MÖBIA debe confirmarlos. Platino (4 €) es el plan de entrada y Gold (12 €) el superior; valorar renombrar.
+7. **No publicados a propósito:** precios modelados de intervención (18/22 k€), Flow, Care, RaaS, TAM/SAM, facturación prevista, márgenes, DAFO, dependencia del fundador y economía por hora del acompañamiento.
+8. **Datos DEMO del mapa:** ficticios. Etiqueta "DEMO" siempre visible.
+9. **Industrial y Energy:** comunicados solo como "Próximamente", sin fechas, precios ni submarcas (Integrate, Flow, Care, RaaS, Motion se retiran de la web hasta el lanzamiento). Las solicitudes de lista de espera deben etiquetarse en el CRM para medir interés.
+10. **Pulso del sector:** verificar fecha y enlace de cada fuente antes de publicar.
+11. **Sin testimonios ni logos de clientes.** Reservar espacio para "Casos" cuando existan actas de contraste publicables con permiso.
+12. **Compromiso de respuesta** ("2 días laborables") pendiente de confirmar.
+13. **Alias de anclas:** mantener `#operaciones`, `#metodo` e `#industrial-energy` como alias de `#consultoria`, `#hecho` y `#proximamente`.
