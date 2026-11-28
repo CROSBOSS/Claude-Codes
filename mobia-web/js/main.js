@@ -176,7 +176,7 @@
   // Posiciones (% del lienzo): escritorio en horizontal, móvil en vertical
   const POS = {
     wide: { materiales: [10, 36], 'corte-plegado': [30, 36], 'tratamiento-superficial': [50, 36], aparamenta: [50, 68], 'montaje-cableado': [71, 52], 'ensayo-certificacion': [90, 52] },
-    narrow: { materiales: [8, 8], 'corte-plegado': [8, 27], 'tratamiento-superficial': [8, 47], aparamenta: [66, 58], 'montaje-cableado': [8, 70], 'ensayo-certificacion': [8, 91] }
+    narrow: { materiales: [8, 8], 'corte-plegado': [8, 27], 'tratamiento-superficial': [8, 47], aparamenta: [56, 58], 'montaje-cableado': [8, 70], 'ensayo-certificacion': [8, 91] }
   };
 
   (function valueChain() {
