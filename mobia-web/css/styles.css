@@ -433,7 +433,7 @@ abbr[title] { text-decoration: none; color: var(--accent); }
   border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent), 0 30px 80px -40px var(--accent);
 }
-.price-card .badge { margin-bottom: 16px; }
+.price-card .badge { margin-bottom: 16px; color: #061018; }
 .price-card__price { font-family: var(--font-display); font-weight: 800; color: var(--text) !important; line-height: 1; margin-bottom: 8px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
 .price-card__price .num { font-size: clamp(2.8rem, 4.4vw, 3.6rem); color: #fff; }
 .price-card__price .per { font-size: 1.15rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
@@ -890,10 +890,11 @@ abbr[title] { text-decoration: none; color: var(--accent); }
   body.nav-open { overflow: hidden; }
 
   .lines-grid, .pricing--3, .how3, .plans { grid-template-columns: 1fr 1fr; }
-  .lines-grid > :last-child, .pricing--3 > :last-child, .how3 > :last-child { grid-column: 1 / -1; }
+  .lines-grid > :last-child, .pricing--3 > :last-child, .how3 > :last-child, .plans > :last-child { grid-column: 1 / -1; }
   .pricing--2 { grid-template-columns: 1fr 1fr; }
-  .eco-facts, .ie-hero, .ie-grid, .faq-layout, .contact-layout, .footer-top { grid-template-columns: 1fr; }
+  .eco-intro, .eco-facts, .ie-hero, .ie-grid, .faq-layout, .contact-layout, .footer-top { grid-template-columns: 1fr; }
   .faq-layout .section-head { position: static; }
+  .eco-intro__media { max-width: 560px; }
   .vc__body { grid-template-columns: 1fr; }
   .sector-grid { grid-template-columns: 1fr 1fr; }
   .timeline { grid-template-columns: 1fr 1fr; row-gap: 40px; }
@@ -922,8 +923,8 @@ abbr[title] { text-decoration: none; color: var(--accent); }
   .hero__scroll { display: none; }
   .hero__ctas .btn { width: 100%; }
   .display { font-size: clamp(2.9rem, 13.5vw, 4.4rem); }
-  .lines-grid, .pricing--2, .pricing--3, .how3, .plans, .supplier-notes, .topics, .subbrands, .sector-grid, .values, .stats, .form-grid, .checklist--cols { grid-template-columns: 1fr; }
-  .field--full, .lines-grid > :last-child, .pricing--3 > :last-child, .how3 > :last-child, .value:last-child { grid-column: auto; }
+  .fronts, .lines-grid, .pricing--2, .pricing--3, .how3, .plans, .supplier-notes, .topics, .subbrands, .sector-grid, .values, .stats, .form-grid, .checklist--cols { grid-template-columns: 1fr; }
+  .field--full, .lines-grid > :last-child, .pricing--3 > :last-child, .how3 > :last-child, .plans > :last-child, .value:last-child { grid-column: auto; }
   .steps3__list { grid-template-columns: 1fr; }
   .steps3__list li + li { border-left: 0; border-top: 1px solid var(--line); }
   .timeline { grid-template-columns: 1fr; }
